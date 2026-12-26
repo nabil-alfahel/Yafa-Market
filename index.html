@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>يافا | خدمة العملاء</title>
+
+  <!-- خطوط Google العربية الأنيقة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #141917;
+      --bg-surface: #1A201E;
+      --primary: #E06D1B;
+      --primary-soft: rgba(224, 109, 27, 0.35);
+      --primary-glow: rgba(224, 109, 27, 0.24);
+      --secondary: #48A856;
+      --secondary-soft: rgba(72, 168, 86, 0.30);
+      --text-light: #F1F5F3;
+      --text-muted: #A3B0AA;
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --bubble-yafa: #1E2422;
+      --bubble-user: #1E3A28;
+      --btn-bg: #1B211F;
+      --shadow-soft: 0 22px 50px rgba(0, 0, 0, 0.45);
+      --shadow-btn: 0 8px 20px rgba(0, 0, 0, 0.30);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(224, 109, 27, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(62, 142, 65, 0.10) 0%, transparent 45%);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 48px;
+      line-height: 1.7;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 1. أعلى الصفحة (Hero) */
+    .brand-header {
+      text-align: center;
+      padding-top: 24px;
+      margin-bottom: 2.2rem;
+    }
+
+    .brand-title {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: clamp(3rem, 7vw, 4.4rem);
+      font-weight: 700;
+      color: var(--text-light);
+      line-height: 1.1;
+      letter-spacing: 0.5px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .brand-title::after {
+      content: "";
+      display: block;
+      width: 72%;
+      height: 4px;
+      margin: 8px auto 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+    }
+
+    .brand-subtitle {
+      margin-top: 14px;
+      font-size: clamp(0.95rem, 2.5vw, 1.08rem);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* 2. صندوق المحادثة */
+    .chat-card {
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* شريط علوي أنيق بأسلوب واتساب */
+    .chat-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(20, 25, 23, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 3px;
+      border: 2px solid var(--primary);
+      flex-shrink: 0;
+    }
+
+    .topbar-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+
+    .topbar-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-light);
+    }
+
+    .topbar-status {
+      font-size: 0.8rem;
+      color: #6FD17D;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6FD17D;
+      display: inline-block;
+    }
+
+    /* زر إعادة تعيين / مسح المحادثة */
+    .reset-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .reset-btn:hover {
+      background: rgba(224, 109, 27, 0.15);
+      border-color: var(--primary-soft);
+      color: var(--text-light);
+      transform: rotate(-25deg);
+    }
+
+    .reset-btn:active {
+      transform: rotate(-180deg) scale(0.95);
+    }
+
+    .reset-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* منطقة الرسائل */
+    .chat-body {
+      padding: 20px 18px;
+      height: 340px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+      background-color: rgba(18, 22, 20, 0.45);
+    }
+
+    .chat-body::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-body::-webkit-scrollbar-thumb {
+      background: rgba(224, 109, 27, 0.40);
+      border-radius: 99px;
+    }
+
+    /* صف الرسالة */
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      animation: fadeSlideUp 0.28s ease forwards;
+    }
+
+    .msg-row.yafa {
+      justify-content: flex-start;
+    }
+
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+
+    .msg-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 3px;
+      border: 1.5px solid rgba(224, 109, 27, 0.65);
+      flex-shrink: 0;
+    }
+
+    /* فقاعة المحادثة */
+    .bubble {
+      max-width: 78%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 0.96rem;
+      position: relative;
+      word-wrap: break-word;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .msg-row.yafa .bubble {
+      background: var(--bubble-yafa);
+      color: var(--text-light);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom-right-radius: 5px;
+    }
+
+    .msg-row.user .bubble {
+      background: var(--bubble-user);
+      color: #E8F6EC;
+      border: 1px solid rgba(72, 168, 86, 0.30);
+      border-bottom-left-radius: 5px;
+      font-weight: 700;
+    }
+
+    .bubble-header {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #F2944B;
+      margin-bottom: 4px;
+    }
+
+    .bubble-text {
+      white-space: pre-line;
+      direction: rtl;
+    }
+
+    .phone-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .bubble-time {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-align: left;
+    }
+
+    .msg-row.user .bubble-time {
+      color: #A7C9B2;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background-color: var(--primary);
+      vertical-align: middle;
+      margin-right: 2px;
+      animation: blink 0.7s infinite;
+    }
+
+    /* 3. أزرار المحادثة (زرّان فقط) */
+    .actions-section {
+      width: 100%;
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .action-btn {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-light);
+      background: var(--btn-bg);
+      border: 1.5px solid var(--primary-soft);
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #232A27;
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 0 18px var(--primary-glow), 0 10px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.97);
+      box-shadow: 0 0 12px var(--primary-glow);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* 4. شريط الإجراءات السريعة (Quick Actions) */
+    .quick-actions {
+      width: 100%;
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .quick-btn {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--secondary-soft);
+      border-radius: 14px;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .quick-btn.call-btn {
+      background: rgba(72, 168, 86, 0.14);
+      border-color: rgba(72, 168, 86, 0.45);
+      color: #E8F6EC;
+    }
+
+    .quick-btn.call-btn:hover {
+      background: rgba(72, 168, 86, 0.24);
+      border-color: var(--secondary);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .quick-btn.copy-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .quick-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* 5. قسم البطاقات الثلاث لميزة يافا */
+    .features-section {
+      width: 100%;
+      margin-top: 28px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .feature-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-soft);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(224, 109, 27, 0.14);
+      border: 1px solid rgba(224, 109, 27, 0.30);
+      color: #F2944B;
+    }
+
+    .feature-card.green .feature-icon {
+      background: rgba(72, 168, 86, 0.14);
+      border-color: rgba(72, 168, 86, 0.30);
+      color: #6FD17D;
+    }
+
+    .feature-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .feature-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-light);
+    }
+
+    /* إشعار Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1E3A28;
+      color: #E8F6EC;
+      border: 1px solid rgba(72, 168, 86, 0.45);
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* التجاوب مع شاشات الهاتف */
+    @media (max-width: 600px) {
+      body {
+        padding: 18px 12px 36px;
+      }
+
+      .brand-header {
+        padding-top: 16px;
+        margin-bottom: 1.8rem;
+      }
+
+      .chat-body {
+        height: 310px;
+        padding: 16px 12px;
+      }
+
+      .bubble {
+        max-width: 84%;
+        font-size: 0.92rem;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .feature-card {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 14px 16px;
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrapper">
+    <!-- 1. أعلى الصفحة (Hero) -->
+    <header class="brand-header">
+      <h1 class="brand-title">يافا</h1>
+      <p class="brand-subtitle">سوبر ماركت في ضاحية قدسيا – خدمة العملاء السريعة</p>
+    </header>
+
+    <!-- 2. صندوق المحادثة -->
+    <section class="chat-card" aria-label="محادثة خدمة عملاء سوبر ماركت يافا">
+      <div class="chat-topbar">
+        <div class="topbar-right">
+          <img src="logo.png" alt="شعار سوبر ماركت يافا" class="topbar-avatar" />
+          <div class="topbar-info">
+            <span class="topbar-name">سوبر ماركت يافا</span>
+            <span class="topbar-status">
+              <span class="status-dot"></span>
+              خدمة العملاء - متاح الآن
+            </span>
+          </div>
+        </div>
+
+        <button type="button" class="reset-btn" id="resetBtn" title="مسح المحادثة" aria-label="مسح المحادثة وإعادة التعيين">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="chat-body" id="chatBody"></div>
+    </section>
+
+    <!-- 3. أزرار المحادثة -->
+    <nav class="actions-section" aria-label="خيارات خدمة العملاء">
+      <button type="button" class="action-btn" data-key="address">العنوان</button>
+      <button type="button" class="action-btn" data-key="contact">التواصل معنا</button>
+    </nav>
+
+    <!-- 4. شريط الإجراءات السريعة -->
+    <div class="quick-actions" aria-label="إجراءات سريعة">
+      <a href="tel:0113457720" class="quick-btn call-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>اتصل الآن</span>
+      </a>
+
+      <button type="button" class="quick-btn copy-btn" id="copyAddressBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+        </svg>
+        <span>نسخ العنوان</span>
+      </button>
+    </div>
+
+    <!-- 5. قسم البطاقات الثلاث لميزة يافا -->
+    <section class="features-section" aria-label="مميزات يافا">
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+            </svg>
+          </div>
+          <h2 class="feature-title">جودة ممتازة</h2>
+        </article>
+
+        <article class="feature-card green">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+              <path d="m3.3 7 8.7 5 8.7-5" />
+              <path d="M12 22V12" />
+            </svg>
+          </div>
+          <h2 class="feature-title">كميات كبيرة</h2>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" />
+              <path d="M7 7h.01" />
+            </svg>
+          </div>
+          <h2 class="feature-title">أسعار مناسبة</h2>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">تم نسخ العنوان</div>
+
+  <script>
+    const chatBody = document.getElementById('chatBody');
+    const buttons = document.querySelectorAll('.action-btn');
+    const resetBtn = document.getElementById('resetBtn');
+    const copyAddressBtn = document.getElementById('copyAddressBtn');
+    const toast = document.getElementById('toast');
+
+    const addressPlain = 'دمشق - ضاحية قدسيا - الجزيرة C3 - البرج رقم 6';
+
+    let isTyping = false;
+    let activeTimer = null;
+    let activeTimeout = null;
+    let toastTimeout = null;
+
+    const replies = {
+      address: {
+        label: 'العنوان',
+        text: `موقع الـ سوبر ماركت الخاص بنا :
+${addressPlain}`
+      },
+      contact: {
+        label: 'التواصل معنا',
+        text: `رقم الهاتف الأرضي الخاص بالسوبر ماركت:
+20 77 345 011`,
+        html: `رقم الهاتف الأرضي الخاص بالسوبر ماركت:
+<a href="tel:0113457720" class="phone-link">20 77 345 011</a>`
+      }
+    };
+
+    function getCurrentTime() {
+      const now = new Date();
+      return now.toLocaleTimeString('ar-SY', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      });
+    }
+
+    function scrollToBottom() {
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function setButtonsDisabled(disabled) {
+      buttons.forEach((btn) => {
+        btn.disabled = disabled;
+      });
+    }
+
+    function renderWelcomeMessage() {
+      chatBody.innerHTML = `
+        <div class="msg-row yafa">
+          <img src="logo.png" alt="شعار يافا" class="msg-avatar" />
+          <div class="bubble">
+            <div class="bubble-header">
+              <span>🗨️</span>
+              <span>يافا</span>
+            </div>
+            <div class="bubble-text">أهلاً بك في خدمة عملاء سوبر ماركت يافا، اختر من الأزرار بالأسفل</div>
+            <span class="bubble-time">${getCurrentTime()}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function resetChat() {
+      if (activeTimer) {
+        clearInterval(activeTimer);
+        activeTimer = null;
+      }
+      if (activeTimeout) {
+        clearTimeout(activeTimeout);
+        activeTimeout = null;
+      }
+      isTyping = false;
+      setButtonsDisabled(false);
+      renderWelcomeMessage();
+    }
+
+    function appendUserMessage(label) {
+      const row = document.createElement('div');
+      row.className = 'msg-row user';
+      row.innerHTML = `
+        <div class="bubble">
+          <div class="bubble-text"></div>
+          <span class="bubble-time">${getCurrentTime()}</span>
+        </div>
+      `;
+      row.querySelector('.bubble-text').textContent = label;
+      chatBody.appendChild(row);
+      scrollToBottom();
+    }
+
+    function typeYafaReply(fullText, finalHtml) {
+      isTyping = true;
+      setButtonsDisabled(true);
+
+      const row = document.createElement('div');
+      row.className = 'msg-row yafa';
+      row.innerHTML = `
+        <img src="logo.png" alt="شعار يافا" class="msg-avatar" />
+        <div class="bubble">
+          <div class="bubble-header">
+            <span>🗨️</span>
+            <span>يافا</span>
+          </div>
+          <div class="bubble-text"><span class="typed-content"></span><span class="typing-cursor"></span></div>
+          <span class="bubble-time">${getCurrentTime()}</span>
+        </div>
+      `;
+
+      chatBody.appendChild(row);
+      scrollToBottom();
+
+      const typedContent = row.querySelector('.typed-content');
+      const cursor = row.querySelector('.typing-cursor');
+
+      let index = 0;
+      const speed = 20;
+
+      activeTimer = setInterval(() => {
+        typedContent.textContent += fullText.charAt(index);
+        index++;
+        scrollToBottom();
+
+        if (index >= fullText.length) {
+          clearInterval(activeTimer);
+          activeTimer = null;
+          if (finalHtml) {
+            typedContent.innerHTML = finalHtml;
+          }
+          cursor.remove();
+          isTyping = false;
+          setButtonsDisabled(false);
+        }
+      }, speed);
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function copyAddress() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addressPlain)
+          .then(() => showToast('تم نسخ العنوان'))
+          .catch(() => fallbackCopy());
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function fallbackCopy() {
+      const textarea = document.createElement('textarea');
+      textarea.value = addressPlain;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ العنوان');
+      } catch (e) {
+        showToast('تعذّر نسخ العنوان');
+      }
+      textarea.remove();
+    }
+
+    renderWelcomeMessage();
+
+    resetBtn.addEventListener('click', resetChat);
+    copyAddressBtn.addEventListener('click', copyAddress);
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (isTyping) return;
+        const key = btn.getAttribute('data-key');
+        const data = replies[key];
+        if (!data) return;
+
+        appendUserMessage(data.label);
+
+        activeTimeout = setTimeout(() => {
+          typeYafaReply(data.text, data.html);
+        }, 160);
+      });
+    });
+  </script>
+</body>
+</html>
